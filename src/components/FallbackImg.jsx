@@ -1,10 +1,20 @@
-/* <img> che, se il file locale manca, passa a un'immagine di riserva
-   (equivalente degli onerror="this.src=…" del sito originale) */
-export default function FallbackImg({ fallback, ...props }) {
+function resolveSrc(src) {
+  if (!src) return src;
+  if (src.startsWith('http') || src.startsWith('data:') || src.startsWith(import.meta.env.BASE_URL)) {
+    return src;
+  }
+  const clean = src.replace(/^\/+/, '');
+  return `${import.meta.env.BASE_URL}${clean}`;
+}
+
+export default function FallbackImg({ src, fallback, className = '', ...props }) {
+  const resolved = resolveSrc(src);
   return (
     <img
       loading="lazy"
       decoding="async"
+      src={resolved}
+      className={className}
       {...props}
       onError={
         fallback

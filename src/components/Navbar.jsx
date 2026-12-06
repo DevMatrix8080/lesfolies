@@ -2,110 +2,49 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { contatti, menu } from '../data/site';
 
-/* ------------------------------------------------------------------ *
- *  Navbar + menu mobile (Tailwind)
- *  Stato "scrolled": header a pillola con vetro sfocato dopo 40px.
- * ------------------------------------------------------------------ */
-
-const ease = 'var(--ease)';
-const entra = 'anim:animate-nav-entra';
-
-const headerBase =
-  "group/h fixed " +
-  "[transition:inset_.55s_var(--ease),border-radius_.55s_var(--ease),background_.4s_ease,box-shadow_.4s_ease,padding_.4s_var(--ease),border-color_.4s_ease] " +
-  "motion-reduce:transition-none print:hidden";
-const headerTop =
-  "inset-[0_0_auto_0] border-0 py-[1.15rem] bg-[linear-gradient(180deg,rgba(31,15,24,.5),rgba(31,15,24,0))]";
-const headerScrolled =
-  "inset-[.5rem_.5rem_auto_.5rem] min-[768px]:inset-[.7rem_.7rem_auto_.7rem] rounded-full border " +
-  "border-[rgba(173,58,96,.14)] py-[.45rem] bg-[rgba(251,246,244,.86)] min-[768px]:bg-[rgba(251,246,244,.8)] " +
-  "[backdrop-filter:blur(12px)_saturate(1.3)] min-[768px]:[backdrop-filter:blur(20px)_saturate(1.5)] " +
-  "shadow-[inset_0_1px_0_rgba(255,255,255,.75),0_20px_45px_-26px_rgba(58,26,43,.55)]";
-
-const navLinkBase =
-  "relative py-[.55rem] text-[.93rem] font-normal tracking-[.035em] transition-colors duration-300 motion-reduce:transition-none " +
-  "after:absolute after:inset-x-0 after:bottom-[.2rem] after:h-px after:origin-center after:scale-x-0 after:opacity-65 after:content-[''] " +
-  "after:[transition:scale_.4s_var(--ease),opacity_.3s_ease] hover:after:scale-x-100 " +
-  "aria-[current=page]:after:scale-x-100";
-const navLinkTop =
-  "text-[rgba(255,255,255,.74)] hover:text-white aria-[current=page]:text-white after:bg-current";
-const navLinkScrolled =
-  "text-text-tertiary hover:text-rose-600 aria-[current=page]:text-rose-600 " +
-  "after:bg-[linear-gradient(90deg,transparent,var(--color-rose-500),transparent)]";
-
-const contactBase =
-  "inline-flex size-11 items-center justify-center gap-[.55rem] whitespace-nowrap rounded-full border text-[0px] text-white " +
-  "[transition:background_.3s_ease,border-color_.3s_ease,transform_.3s_var(--ease),box-shadow_.3s_ease] motion-reduce:transition-none " +
-  "active:[transform:scale(.94)] " +
-  "min-[1100px]:h-auto min-[1100px]:w-auto min-[1100px]:px-[1.1rem] min-[1100px]:py-[.68rem] min-[1100px]:text-[.82rem] min-[1100px]:tracking-[.02em]";
-const contactTop =
-  "border-[rgba(255,255,255,.3)] bg-[rgba(255,255,255,.09)] [backdrop-filter:blur(10px)] " +
-  "hover:border-[rgba(255,255,255,.72)] hover:bg-[rgba(255,255,255,.2)] hover:[transform:translateY(-1px)] " +
-  "hover:shadow-[0_10px_22px_-14px_rgba(31,15,24,.7)]";
-const contactScrolled =
-  "border-transparent bg-[linear-gradient(140deg,var(--color-rose-500),var(--color-rose-700))] " +
-  "shadow-[0_12px_24px_-14px_rgba(173,58,96,.8)] " +
-  "hover:bg-[linear-gradient(140deg,var(--color-rose-600),var(--color-rose-800))] hover:[transform:translateY(-2px)]";
-
-const burgerBase =
-  "relative z-70 inline-flex size-[46px] cursor-pointer flex-col items-center justify-center gap-[5px] rounded-full border min-[768px]:hidden " +
-  "[backdrop-filter:blur(8px)] [transition:background_.35s,transform_.25s_var(--ease),border-color_.35s,box-shadow_.35s] motion-reduce:transition-none " +
-  "active:[transform:scale(.9)]";
-const burgerOff = "border-[rgba(255,255,255,.45)] bg-[rgba(255,255,255,.12)]";
-const burgerOn =
-  "border-transparent bg-[linear-gradient(180deg,var(--color-rose-500),var(--color-rose-700))] shadow-pulsante";
-const barBase =
-  "block h-[1.5px] w-[19px] rounded-[2px] bg-white [transition:transform_.38s_var(--ease),opacity_.25s,background_.35s] motion-reduce:transition-none";
-
-const mobileLinkBase =
-  "group/m grid grid-cols-[minmax(0,1fr)] items-center gap-3 border-b border-rose-100 px-1 py-[.6rem] " +
-  "min-h-[clamp(4.6rem,12vh,6.4rem)] font-display text-[clamp(2.25rem,10vw,4.3rem)] leading-[1.05] tracking-[-.01em] text-plum " +
-  "[transition:opacity_.35s_ease,transform_.5s_var(--ease),color_.25s,padding_.25s] motion-reduce:transition-none " +
-  "hover:px-2 hover:text-rose-600 focus-visible:px-2 focus-visible:text-rose-600 active:px-2 active:text-rose-600 " +
-  "max-[380px]:min-h-[4.35rem] max-[380px]:gap-2 max-[380px]:text-[clamp(2rem,10vw,2.6rem)] " +
-  "landscape-sm:min-h-[3.6rem] landscape-sm:text-[clamp(2rem,7vw,3rem)]";
-const mobileSvgBase =
-  "size-[1.7rem] justify-self-end fill-none stroke-current [stroke-width:1.45] [stroke-linecap:round] [stroke-linejoin:round] " +
-  "[transition:opacity_.3s_ease,transform_.45s_var(--ease),color_.3s_ease] motion-reduce:transition-none " +
-  "group-hover/m:text-rose-600 group-hover/m:opacity-100 group-hover/m:[transform:translateX(0)_scale(1.08)] " +
-  "group-focus-visible/m:text-rose-600 group-focus-visible/m:opacity-100 group-focus-visible/m:[transform:translateX(0)_scale(1.08)]";
-
-function Chevron({ open, current, index }) {
+function BrandMark({ darkInk }) {
   return (
-    <svg
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      className={`${mobileSvgBase} ${
-        current
-          ? 'text-rose-600 opacity-100 [transform:translateX(0)_scale(1.08)]'
-          : 'opacity-[.66] [transform:translateX(-.35rem)_scale(.88)]'
-      }`}
-      style={open ? { transitionDelay: `${0.14 + index * 0.06}s` } : undefined}
-    >
-      <path d="M5 12h14M13 6l6 6-6 6" />
-    </svg>
+    <span className="inline-flex items-baseline gap-2 whitespace-nowrap">
+      <span
+        className={`font-display text-[1.7rem] italic leading-none tracking-[-0.02em] transition-colors duration-500 ${
+          darkInk ? 'text-deep' : 'text-paper'
+        }`}
+      >
+        Les Folies
+      </span>
+      <span
+        className={`hidden text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-colors duration-500 sm:inline ${
+          darkInk ? 'text-accent-600' : 'text-gold-light'
+        }`}
+      >
+        Jesolo
+      </span>
+    </span>
   );
 }
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [progress, setProgress] = useState(0);
   const [open, setOpen] = useState(false);
   const burgerRef = useRef(null);
-  const menuRef = useRef(null);
   const firstLinkRef = useRef(null);
   const telRef = useRef(null);
-  const { pathname } = useLocation();
   const skipFocus = useRef(true);
+  const { pathname } = useLocation();
 
-  // header "a pillola" dopo 40px di scroll
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 36);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? Math.min(1, Math.max(0, y / max)) : 0);
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [pathname]);
 
-  // il body non scorre a menu aperto + focus (come nello script originale)
   useEffect(() => {
     document.body.classList.toggle('menu-open', open);
     if (skipFocus.current) {
@@ -114,11 +53,10 @@ export default function Navbar() {
     }
     if (open) firstLinkRef.current?.focus({ preventScroll: true });
     else burgerRef.current?.focus({ preventScroll: true });
-    return undefined;
   }, [open]);
+
   useEffect(() => () => document.body.classList.remove('menu-open'), []);
 
-  // Esc chiude · oltre 768px il menu mobile si chiude da solo
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && setOpen(false);
     const onResize = () => window.matchMedia('(min-width: 768px)').matches && setOpen(false);
@@ -130,134 +68,113 @@ export default function Navbar() {
     };
   }, []);
 
-  // cambio pagina → chiudi menu
   useEffect(() => setOpen(false), [pathname]);
 
-  // focus trap dentro il pannello
   const onMenuKeyDown = (e) => {
     if (e.key !== 'Tab' || !open) return;
-    const first = firstLinkRef.current;
-    const last = telRef.current;
-    if (e.shiftKey && document.activeElement === first) {
+    if (e.shiftKey && document.activeElement === firstLinkRef.current) {
       e.preventDefault();
-      last?.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
+      telRef.current?.focus();
+    } else if (!e.shiftKey && document.activeElement === telRef.current) {
       e.preventDefault();
-      first?.focus();
+      firstLinkRef.current?.focus();
     }
   };
 
-  const state = scrolled ? 'scrolled' : 'top';
+  // Ogni pagina parte da un hero chiaro: la barra usa sempre inchiostro scuro.
+  const darkInk = true;
 
   return (
     <>
+      <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-0 z-[90] h-[2px] print:hidden">
+        <div
+          className="h-full origin-left bg-accent-500 transition-transform duration-150 ease-out"
+          style={{ transform: `scaleX(${progress})` }}
+        />
+      </div>
+
       <header
         id="header"
-        data-state={state}
-        className={`${headerBase} ${scrolled ? headerScrolled : headerTop} ${open ? 'z-70' : 'z-50'}`}
+        data-state={scrolled ? 'scrolled' : 'top'}
+        className="pointer-events-none fixed inset-x-0 top-0 z-[80] print:hidden"
       >
-        <div className="contenitore flex min-h-12 max-w-6xl items-center justify-between gap-6">
-          <Link
-            to="/"
-            aria-label="Les Folies, torna alla home"
-            className={`group/brand flex flex-none items-center ${entra} anim:[animation-delay:.05s]`}
-          >
-            <img
-              src={`${import.meta.env.BASE_URL}images/logo/logo.png`}
-              alt="Les Folies"
-              onError={(e) => (e.currentTarget.style.display = 'none')}
-              className={
-                "w-auto [transition:filter_.35s_ease,height_.35s_var(--ease),transform_.35s_var(--ease)] motion-reduce:transition-none " +
-                "group-hover/brand:[transform:translateY(-1px)_scale(1.015)] " +
-                (scrolled
-                  ? 'h-10 [filter:none]'
-                  : 'h-[42px] min-[768px]:h-12 [filter:brightness(0)_invert(1)_drop-shadow(0_4px_12px_rgba(31,15,24,.25))]')
-              }
-            />
-          </Link>
+        <div
+          className={`pointer-events-auto transition-[background-color,padding,border-color,backdrop-filter] duration-700 ease-[var(--ease-expo)] motion-reduce:transition-none ${
+            open
+              ? 'border-b border-transparent bg-transparent px-5 py-4 sm:px-8'
+              : scrolled
+                ? 'border-b border-ink/10 bg-paper/95 px-5 py-3 backdrop-blur-xl sm:px-8'
+                : 'border-b border-transparent bg-transparent px-5 py-5 sm:px-8'
+          }`}
+        >
+          <div className="mx-auto flex min-h-11 max-w-[80rem] items-center justify-between gap-4 lg:px-4">
+            <Link to="/" aria-label="Les Folies, torna alla home" className="flex min-h-11 flex-none items-center">
+              <BrandMark darkInk={darkInk} />
+            </Link>
 
-          <nav className="hidden items-center gap-[clamp(1.3rem,2.6vw,2.4rem)] min-[768px]:flex">
-            {menu.map((m, i) => (
-              <NavLink
-                key={m.to}
-                to={m.to}
-                end={m.to === '/'}
-                className={`${navLinkBase} ${scrolled ? navLinkScrolled : navLinkTop} ${entra} ${
-                  ['anim:[animation-delay:.12s]', 'anim:[animation-delay:.18s]', 'anim:[animation-delay:.24s]', 'anim:[animation-delay:.3s]'][i]
+            <nav className="hidden items-center gap-9 md:flex lg:gap-12" aria-label="Navigazione principale">
+              {menu.map((m) => (
+                <NavLink
+                  key={m.to}
+                  to={m.to}
+                  end={m.to === '/'}
+                  className={({ isActive }) =>
+                    `relative py-2 text-[0.74rem] font-semibold uppercase tracking-[0.14em] transition-colors duration-500 ${
+                      isActive ? 'text-accent-600' : 'text-ink/70 hover:text-deep'
+                    } after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:bg-current after:transition-transform after:duration-500 after:ease-[var(--ease-expo)] after:content-[''] ${
+                      isActive ? 'after:scale-x-100' : 'after:scale-x-0 hover:after:scale-x-100'
+                    }`
+                  }
+                >
+                  {m.label}
+                </NavLink>
+              ))}
+
+              <a
+                href={contatti.whatsappMsg}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`group/cta inline-flex h-11 items-center gap-2 border px-5 text-[0.78rem] font-semibold uppercase tracking-[0.14em] transition-all duration-500 ease-[var(--ease-expo)] active:scale-95 ${
+                  'border-deep bg-deep text-paper hover:border-accent-600 hover:bg-accent-600'
                 }`}
               >
-                {m.label}
-              </NavLink>
-            ))}
-            <a
-              href={contatti.telHref}
-              aria-label={`Chiama Les Folies: ${contatti.telefono}`}
-              className={`${contactBase} ${scrolled ? contactScrolled : contactTop} ${entra} anim:[animation-delay:.36s]`}
-            >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="size-4 flex-none [stroke-width:1.6]"
-              >
-                <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z" />
-              </svg>
-              <span className="hidden min-[1100px]:inline">{contatti.telefono}</span>
-            </a>
-          </nav>
+                Prenota
+                <span aria-hidden="true" className="transition-transform duration-500 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5">↗</span>
+              </a>
+            </nav>
 
-          <button
-            ref={burgerRef}
-            type="button"
-            aria-label={open ? 'Chiudi il menu' : 'Apri il menu'}
-            aria-expanded={open}
-            aria-controls="mobileMenu"
-            onClick={() => setOpen((o) => !o)}
-            className={`${burgerBase} ${open || scrolled ? burgerOn : burgerOff} ${entra} anim:[animation-delay:.2s]`}
-          >
-            <span className={`${barBase} ${open ? '[transform:translateY(6.5px)_rotate(45deg)]' : ''}`} />
-            <span className={`${barBase} ${open ? 'opacity-0 [transform:scaleX(0)]' : ''}`} />
-            <span className={`${barBase} ${open ? '[transform:translateY(-6.5px)_rotate(-45deg)]' : ''}`} />
-          </button>
+            <button
+              ref={burgerRef}
+              type="button"
+              aria-label={open ? 'Chiudi il menu' : 'Apri il menu'}
+              aria-expanded={open}
+              aria-controls="mobileMenu"
+              onClick={() => setOpen((o) => !o)}
+              className={`relative z-[85] inline-flex size-11 shrink-0 cursor-pointer flex-col items-center justify-center gap-[6px] transition-colors duration-500 active:scale-90 md:hidden ${
+                darkInk ? 'text-deep' : 'text-paper'
+              }`}
+            >
+              <span className={`block h-px w-6 bg-current transition-transform duration-500 ease-[var(--ease-expo)] ${open ? 'translate-y-[3.5px] rotate-45' : ''}`} />
+              <span className={`block h-px w-6 bg-current transition-transform duration-500 ease-[var(--ease-expo)] ${open ? '-translate-y-[3.5px] -rotate-45' : ''}`} />
+            </button>
+          </div>
         </div>
       </header>
 
       <div
         id="mobileMenu"
-        ref={menuRef}
         aria-hidden={!open}
         onKeyDown={onMenuKeyDown}
-        className={
-          "fixed inset-0 z-60 motion-reduce:transition-none print:hidden " +
-          (open
-            ? 'visible opacity-100 [transition:opacity_.35s_ease]'
-            : 'invisible opacity-0 [transition:opacity_.35s_ease,visibility_0s_linear_.35s]')
-        }
+        className={`fixed inset-0 z-[75] print:hidden ${open ? 'visible' : 'invisible [transition:visibility_0s_linear_.8s]'}`}
       >
-        <div
-          className="absolute inset-0 bg-[linear-gradient(135deg,rgba(107,33,57,.6),rgba(31,15,24,.78))] [backdrop-filter:blur(8px)]"
-          onClick={() => setOpen(false)}
-        />
         <div
           role="dialog"
           aria-label="Menu di navigazione"
-          className={
-            "absolute inset-0 flex h-dvh min-h-[28rem] w-full flex-col overflow-y-auto " +
-            "[background:radial-gradient(circle_at_85%_8%,rgba(208,124,151,.32)_0,transparent_50%),radial-gradient(circle_at_5%_95%,rgba(230,203,149,.22)_0,transparent_45%),var(--color-porcelain)] " +
-            "[padding:max(6rem,calc(4.5rem_+_env(safe-area-inset-top,0px)))_max(1.8rem,calc(1.2rem_+_env(safe-area-inset-right,0px)))_max(2rem,calc(1.5rem_+_env(safe-area-inset-bottom,0px)))_max(1.8rem,calc(1.2rem_+_env(safe-area-inset-left,0px)))] " +
-            "max-[380px]:pt-[max(5rem,calc(4rem_+_env(safe-area-inset-top,0px)))] " +
-            "landscape-sm:pt-[max(4.75rem,calc(4rem_+_env(safe-area-inset-top,0px)))] " +
-            "[transition:transform_.55s_var(--ease)] motion-reduce:transition-none " +
-            (open ? '[transform:none]' : '[transform:translateY(-100%)]')
-          }
+          className={`absolute inset-0 flex h-dvh w-full flex-col overflow-y-auto bg-paper px-6 pt-28 pb-8 transition-[clip-path] duration-[800ms] ease-[var(--ease-silk)] ${
+            open ? '[clip-path:inset(0_0_0_0)]' : '[clip-path:inset(0_0_100%_0)]'
+          }`}
         >
-          <nav
-            aria-label="Navigazione principale"
-            className="mt-[1.2rem] flex flex-col max-[380px]:mt-2 "
-          >
+          <nav aria-label="Navigazione mobile" className="flex flex-col">
             {menu.map((m, i) => {
               const current = m.to === '/' ? pathname === '/' : pathname === m.to;
               return (
@@ -267,33 +184,33 @@ export default function Navbar() {
                   ref={i === 0 ? firstLinkRef : undefined}
                   aria-current={current ? 'page' : undefined}
                   onClick={() => setOpen(false)}
-                  className={`${mobileLinkBase} ${
-                    open ? 'opacity-100 [transform:none]' : 'opacity-0 [transform:translateX(26px)]'
-                  } ${current ? 'px-2 text-rose-600' : ''}`}
-                  style={open ? { transitionDelay: `${0.09 + i * 0.06}s` } : undefined}
+                  style={open ? { transitionDelay: `${350 + i * 70}ms` } : undefined}
+                  className={`group flex items-baseline justify-between border-b border-ink/15 py-5 font-display text-[clamp(2.6rem,11vw,4rem)] leading-none tracking-[-0.03em] transition-all duration-700 ease-[var(--ease-expo)] ${
+                    open ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
+                  } ${current ? 'italic text-accent-600' : 'text-deep'}`}
                 >
                   <span>{m.label}</span>
-                  <Chevron open={open} current={current} index={i} />
+                  <span className="font-text text-xs font-semibold tracking-widest text-accent-500">0{i + 1}</span>
                 </Link>
               );
             })}
           </nav>
-          <div
-            className={
-              "mt-auto flex flex-col gap-[.35rem] pt-[1.8rem] text-[.92rem] text-text-tertiary " +
-              "[transition:opacity_.4s_ease] motion-reduce:transition-none max-[380px]:text-[.82rem] landscape-sm:mt-6 " +
-              (open ? 'opacity-100' : 'opacity-0')
-            }
-            style={open ? { transitionDelay: '.4s' } : undefined}
-          >
+
+          <div className="mt-auto flex flex-col gap-3 pt-10">
             <a
-              ref={telRef}
-              href={contatti.telHref}
-              className="text-[1.1rem] font-medium tracking-[.02em] text-rose-700"
+              href={contatti.whatsappMsg}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-13 items-center justify-center bg-deep px-6 text-[0.74rem] font-semibold uppercase tracking-[0.14em] text-paper"
             >
-              {contatti.telefono}
+              Scrivici su WhatsApp
             </a>
-            <span className="max-[380px]:max-w-[29ch]">{contatti.indirizzoCorto}</span>
+            <div className="flex flex-col gap-0.5 pt-3 text-sm text-ink-muted">
+              <a ref={telRef} href={contatti.telHref} className="py-2.5 text-base font-semibold text-accent-700">
+                {contatti.telefono}
+              </a>
+              <span>{contatti.indirizzoCorto}</span>
+            </div>
           </div>
         </div>
       </div>

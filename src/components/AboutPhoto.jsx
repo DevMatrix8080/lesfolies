@@ -1,24 +1,26 @@
-/* Segnaposto fotografico del centro (con badge anno opzionale) */
-export default function AboutPhoto({ badge, label = 'Uno spazio per la vostra storia' }) {
+import FallbackImg from './FallbackImg';
+
+export default function AboutPhoto({
+  src = 'images/atelier-interior.jpg',
+  alt = 'Interno del centro estetico Les Folies a Lido di Jesolo',
+  badge,
+}) {
   return (
-    <div
-      className="about-photo about-photo-placeholder"
-      role="img"
-      aria-label="Spazio per la fotografia del centro estetico"
-    >
-      <div className="placeholder-mark" aria-hidden="true">
-        <svg viewBox="0 0 48 48" fill="none">
-          <rect x="5" y="8" width="38" height="32" rx="5" />
-          <circle cx="18" cy="20" r="4" />
-          <path d="m8 35 11-10 7 6 5-5 9 10" />
-        </svg>
+    <div className="relative">
+      <div data-reveal="scale" data-parallax className="group relative aspect-[4/5] w-full overflow-hidden bg-paper-warm">
+        <FallbackImg
+          src={src}
+          alt={alt}
+          className="size-full scale-[1.12] object-cover transition-transform duration-[1600ms] ease-[var(--ease-expo)] group-hover:scale-[1.15]"
+        />
       </div>
-      <span>{label}</span>
-      <i>LES FOLIES · JESOLO</i>
+
       {badge && (
-        <div className="about-exp">
-          <b>{badge.anno}</b>
-          <span>{badge.testo}</span>
+        <div className="absolute -bottom-6 -right-2 z-10 bg-deep px-6 py-5 text-paper shadow-[0_24px_48px_-20px_rgba(75,40,54,0.5)] sm:-right-6">
+          <b className="block font-display text-4xl leading-none text-gold-light tabular-nums">{badge.anno}</b>
+          <span className="mt-2 block text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-paper/70">
+            {badge.testo}
+          </span>
         </div>
       )}
     </div>

@@ -188,7 +188,7 @@ export const categorie = [
     "titolo": "Ciglia e sopracciglia",
     "intro": "Extension, laminazione e architettura dello sguardo.",
     "foto": {
-      "src": "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=1400&q=80",
+      "src": "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1400&q=80",
       "alt": "Trattamenti per ciglia e sguardo",
       "fallback": null
     },
