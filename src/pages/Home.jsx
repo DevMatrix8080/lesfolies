@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import PageMeta from '../components/PageMeta';
 import Button from '../components/Button';
 import Stars from '../components/Stars';
@@ -158,43 +158,27 @@ const pneiPillars = [
 const recensioni = [
   {
     testo:
-      '“Accoglienza squisita e grande professionalità. Durante il trattamento ho ricevuto anche un massaggio alle mani in omaggio, un pensiero che si è fatto notare.”',
-    autore: 'Cliente Espevia',
-    fonte: 'Espevia',
-  },
-  {
-    testo:
-      '“Servizio impeccabile e grande disponibilità. Sono uscita rilassata e con la pelle davvero rigenerata.”',
-    autore: 'Cliente Espevia',
-    fonte: 'Espevia',
-  },
-  {
-    testo:
-      '“Sopracciglia perfette, forma studiata sul mio viso e risultato naturalissimo. Non potevo chiedere di meglio.”',
-    autore: 'Cliente verificata',
+      "“Ho effettuato il laser per la depilazione in diverse parti del corpo ed ho ottenuto dei risultati incredibili con pochissime sedute. Inoltre i prezzi sono veramente onesti e non c’è obbligo di abbonamento!”",
+    autore: 'Serena Franzin',
     fonte: 'Google',
   },
   {
     testo:
-      '“Ambiente curato e rilassante, Sandra mette subito a proprio agio. La pulizia viso ha trasformato la mia pelle.”',
-    autore: 'Cliente verificata',
+      '“Professionalità e cortesia. Ho scelto questo centro estetico per un refill delle unghie, sono molto soddisfatta, lavoro accurato eseguito alla perfezione. Consigliato!”',
+    autore: 'Giulia',
     fonte: 'Google',
   },
   {
     testo:
-      '“Unghie impeccabili anche dopo settimane. Precisione e gusto nei dettagli, tornerò sicuramente.”',
-    autore: 'Cliente verificata',
+      '“La signora che fa le unghie è molto gentile e brava. Se vengo di nuovo a Jesolo sicuramente le unghie le faccio di nuovo da lei.”',
+    autore: 'Isabell Santa',
     fonte: 'Google',
   },
-];
-
-const marqueeItems = [
-  'Cosmesi PNEI',
-  'Pigmenti Certificati Biotek',
-  'Pressoterapia LinfoDerm',
-  'Consulenza su misura',
-  'Piazza Nicolò Tommaseo · Jesolo',
-  'Dal 1995 nel benessere',
+  {
+    testo: '“Eccellente! Ottimo laser sempre a disposizione e ricostruzione unghie con applicazione gel super!”',
+    autore: 'Linda Polloni',
+    fonte: 'Google',
+  },
 ];
 
 const categorieHome = [
@@ -206,6 +190,14 @@ const categorieHome = [
 export default function Home() {
   const [filtro, setFiltro] = useState('tutti');
   const [activePnei, setActivePnei] = useState(0);
+  const [google, setGoogle] = useState(null);
+
+  useEffect(() => {
+    fetch('/api/reviews')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => d?.reviews?.length && setGoogle(d))
+      .catch(() => {});
+  }, []);
   const scegliCategoria = (id) => {
     setFiltro(id);
     document.getElementById('servizi')?.scrollIntoView({ behavior: 'smooth' });
@@ -258,23 +250,11 @@ export default function Home() {
 
             <div style={{ animationDelay: '1000ms' }} className="animate-hero-in flex items-center gap-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-deep">
               <Stars />
-              <span>5,0 · Google &amp; Espevia</span>
+              <span>4,7 · 73 recensioni su Google</span>
             </div>
           </div>
         </div>
       </section>
-
-      {/* MARQUEE */}
-      <div aria-hidden="true" className="marquee-wrap overflow-hidden bg-accent-600 py-5 text-paper">
-        <div className="animate-marquee flex w-max items-center gap-12 whitespace-nowrap">
-          {[...marqueeItems, ...marqueeItems].map((item, i) => (
-            <span key={i} className="inline-flex items-center gap-12 font-display text-[1.7rem] italic tracking-[-0.01em]">
-              <span>{item}</span>
-              <span className="text-gold-light">✦</span>
-            </span>
-          ))}
-        </div>
-      </div>
 
       {/* CATEGORIE */}
       <section className="editorial-container py-16 md:py-24">
@@ -555,10 +535,10 @@ export default function Home() {
               </>
             }
           />
-          <ReviewsSlider reviews={recensioni} />
+          <ReviewsSlider reviews={google ? google.reviews.map((r) => ({ ...r, testo: `“${r.testo}”` })) : recensioni} />
           <div data-reveal="up" className="mt-12 flex items-center justify-center gap-3 text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-deep">
             <Stars />
-            <span>5,0 su Google · accoglienza e professionalità</span>
+            <span>{google?.rating ? `${google.rating.toLocaleString('it-IT', { minimumFractionDigits: 1 })} su Google${google.count ? ` · ${google.count} recensioni` : ''}` : '4,7 su Google · 73 recensioni'}</span>
           </div>
         </div>
       </section>
