@@ -32,9 +32,9 @@ export const categorie = [
     "titolo": "Viso",
     "intro": "Trattamenti personalizzati con cosmesi PNEI, senza parabeni né petrolati.",
     "foto": {
-      "src": "images/pulizia-viso-idratante-e-detossinante.jpg",
+      "src": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1400&q=80",
       "alt": "Trattamento viso con cosmesi PNEI",
-      "fallback": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1400&q=80"
+      "fallback": null
     },
     "voci": [
       {
@@ -63,7 +63,7 @@ export const categorie = [
     "titolo": "Corpo",
     "intro": "Rimodellanti, drenanti e rituali di benessere con apparecchiature di ultima generazione.",
     "foto": {
-      "src": "images/pressoterapia-rimodellante-LinfoDerm.jpg",
+      "src": "https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=1400&q=80",
       "alt": "Pressoterapia rimodellante LinfoDerm",
       "fallback": "https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=1400&q=80"
     },
@@ -144,9 +144,9 @@ export const categorie = [
     "titolo": "Trucco semipermanente",
     "intro": "Dermopigmentazione con coloranti certificati Biotek: sopracciglia, occhi e labbra.",
     "foto": {
-      "src": "images/semipermanente-sopracciglia.jpg",
+      "src": null,
       "alt": "Trucco semipermanente alle sopracciglia",
-      "fallback": "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=1400&q=80"
+      "fallback": null
     },
     "voci": [
       {
@@ -188,7 +188,7 @@ export const categorie = [
     "titolo": "Ciglia e sopracciglia",
     "intro": "Extension, laminazione e architettura dello sguardo.",
     "foto": {
-      "src": "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1400&q=80",
+      "src": null,
       "alt": "Trattamenti per ciglia e sguardo",
       "fallback": null
     },
@@ -232,7 +232,7 @@ export const categorie = [
     "titolo": "Epilazione",
     "intro": "Epilazione laser e cerette con prodotti delicati.",
     "foto": {
-      "src": "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=1400&q=80",
+      "src": "https://images.unsplash.com/photo-1700760933574-9f0f4ea9aa3b?auto=format&fit=crop&w=1400&q=80",
       "alt": "Trattamenti di epilazione",
       "fallback": null
     },

@@ -64,8 +64,7 @@ const U = (id, w = 900) => `https://images.unsplash.com/${id}?auto=format&fit=cr
 
 const trattamenti = [
   {
-    img: 'images/pulizia-viso-idratante-e-detossinante.jpg',
-    fallback: U('photo-1570172619644-dfd03ed5d881'),
+    img: U('photo-1570172619644-dfd03ed5d881'),
     alt: 'Pulizia viso idratante e detossinante',
     durata: '1h',
     category: 'Viso',
@@ -76,7 +75,6 @@ const trattamenti = [
   },
   {
     img: 'images/pnei-cosmesi.jpg',
-    fallback: U('photo-1570172619644-dfd03ed5d881'),
     alt: 'Trattamento viso personalizzato PNEI',
     durata: '1h',
     category: 'PNEI',
@@ -86,8 +84,7 @@ const trattamenti = [
     prezzo: '55 €',
   },
   {
-    img: 'images/pressoterapia-rimodellante-LinfoDerm.jpg',
-    fallback: U('photo-1519823551278-64ac92734fb1'),
+    img: U('photo-1519823551278-64ac92734fb1'),
     alt: 'Pressoterapia rimodellante LinfoDerm',
     durata: '30 min',
     category: 'Corpo',
@@ -108,8 +105,7 @@ const trattamenti = [
     da: true,
   },
   {
-    img: 'images/semipermanente-sopracciglia.jpg',
-    fallback: U('photo-1512496015851-a90fb38ba796'),
+    img: null,
     alt: 'Semipermanente sopracciglia',
     durata: '2h',
     category: 'Biotek',
@@ -182,9 +178,9 @@ const recensioni = [
 ];
 
 const categorieHome = [
-  { id: 'viso', label: 'Viso & PNEI', img: 'images/pulizia-viso-idratante-e-detossinante.jpg', fallback: trattamenti[0].fallback, alt: 'Pulizia viso idratante' },
-  { id: 'corpo', label: 'Corpo & Laser', img: 'images/pressoterapia-rimodellante-LinfoDerm.jpg', fallback: trattamenti[2].fallback, alt: 'Pressoterapia rimodellante' },
-  { id: 'sguardo-mani', label: 'Mani & Sguardo', img: 'images/semipermanente-sopracciglia.jpg', fallback: trattamenti[4].fallback, alt: 'Semipermanente sopracciglia' },
+  { id: 'viso', label: 'Viso & PNEI', img: trattamenti[0].img, alt: 'Pulizia viso idratante' },
+  { id: 'corpo', label: 'Corpo & Laser', img: trattamenti[2].img, alt: 'Massaggio e trattamenti corpo' },
+  { id: 'sguardo-mani', label: 'Mani & Sguardo', img: trattamenti[3].img, alt: 'Ricostruzione unghie in gel' },
 ];
 
 export default function Home() {
@@ -220,8 +216,8 @@ export default function Home() {
             <img
               fetchPriority="high"
               decoding="async"
-              src="https://images.unsplash.com/photo-1560750588-73207b1ef5b8?auto=format&fit=crop&w=1400&q=85"
-              alt="Dettaglio di un trattamento estetico da Les Folies"
+              src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=1400&q=85"
+              alt="Maschera viso durante un trattamento estetico"
               className="absolute inset-0 size-full object-cover"
             />
           </div>
@@ -301,7 +297,7 @@ export default function Home() {
             </div>
           </div>
           <div className="relative min-h-[22rem] overflow-hidden lg:min-h-full">
-            <img src="images/atelier-interior.jpg" alt="Interno caldo e rilassante del centro estetico Les Folies a Lido di Jesolo" loading="lazy" className="absolute inset-0 size-full object-cover" />
+            <img src="images/atelier-interior.jpg" alt="Ambiente caldo e rilassante di un centro estetico" loading="lazy" className="absolute inset-0 size-full object-cover" />
           </div>
         </div>
       </section>
@@ -383,7 +379,7 @@ export default function Home() {
             <div className="lg:col-span-5">
               <AboutPhoto
                 src="images/atelier-interior.jpg"
-                alt="Interno caldo e rilassante del centro estetico Les Folies a Lido di Jesolo"
+                alt="Ambiente caldo e rilassante di un centro estetico"
                 badge={{ anno: '1995', testo: 'nel settore estetico' }}
               />
             </div>
