@@ -223,7 +223,7 @@ export default function Home() {
 
       {/* HERO */}
       <section className="editorial-container pt-28 pb-12 md:pt-36 md:pb-20">
-        <div className="grid overflow-hidden rounded-[2rem] bg-accent-100 lg:grid-cols-12">
+        <div className="grid overflow-hidden rounded-[2.75rem] bg-accent-100 lg:grid-cols-12">
           <div className="relative min-h-[24rem] overflow-hidden lg:col-span-6 lg:min-h-[40rem]">
             <img
               fetchPriority="high"
@@ -293,7 +293,7 @@ export default function Home() {
               key={c.id}
               href="#servizi"
               onClick={(e) => { e.preventDefault(); scegliCategoria(c.id); }}
-              className="group relative isolate block aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-accent-100 md:aspect-[3/4]"
+              className="group relative isolate block aspect-[4/5] overflow-hidden rounded-[2rem] bg-accent-100 md:aspect-[3/4]"
             >
               <FallbackImg src={c.img} alt={c.alt} fallback={c.fallback} loading="lazy" className="absolute inset-0 size-full object-cover transition-transform duration-[1400ms] ease-[var(--ease-expo)] group-hover:scale-[1.04]" />
               <span className="absolute inset-x-4 bottom-4 flex items-center justify-between rounded-full bg-paper px-6 py-4 font-text text-[0.74rem] font-semibold uppercase tracking-[0.14em] text-deep">
@@ -307,7 +307,7 @@ export default function Home() {
 
       {/* FILOSOFIA */}
       <section className="editorial-container pb-16 md:pb-24">
-        <div className="grid overflow-hidden rounded-[2rem] bg-accent-50 lg:grid-cols-2">
+        <div className="grid overflow-hidden rounded-[2.75rem] bg-accent-50 lg:grid-cols-2">
           <div className="flex flex-col justify-center gap-6 px-7 py-14 sm:px-12 lg:px-16">
             <p className="text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-accent-600">La nostra filosofia</p>
             <h2 className="font-display text-[clamp(2.6rem,4.8vw,4.2rem)] leading-[1] tracking-[-0.03em] text-deep">
@@ -532,7 +532,7 @@ export default function Home() {
             </div>
 
             <div className="lg:sticky lg:top-28 lg:col-span-5">
-              <div data-reveal="scale" data-parallax className="group aspect-[4/5] overflow-hidden bg-deep-dark">
+              <div data-reveal="scale" data-parallax className="group aspect-[4/5] overflow-hidden rounded-[2.75rem] bg-deep-dark">
                 <FallbackImg
                   src="images/pnei-cosmesi.jpg"
                   alt="Flaconi di neurocosmesi PNEI su pietra naturale"

@@ -81,7 +81,7 @@ function Voce({ v, delay = 0 }) {
     <article
       data-reveal="up"
       data-delay={delay}
-      className="spotlight-card group flex flex-col justify-between gap-4 rounded-[1.5rem] border border-accent-200/70 bg-white/80 p-6 transition-all duration-300 ease-[var(--ease-expo)] hover:-translate-y-0.5 hover:border-accent-300 hover:bg-white hover:shadow-[var(--shadow-editorial)] sm:flex-row sm:items-center sm:gap-8"
+      className="spotlight-card group flex flex-col justify-between gap-4 rounded-[2rem] border border-accent-200/70 bg-white/80 p-6 transition-all duration-300 ease-[var(--ease-expo)] hover:-translate-y-0.5 hover:border-accent-300 hover:bg-white hover:shadow-[var(--shadow-editorial)] sm:flex-row sm:items-center sm:gap-8"
     >
       <div className="min-w-0 flex-1">
         <h3 className="font-display text-[1.6rem] leading-snug text-deep transition-colors duration-300 group-hover:text-accent-700">
@@ -159,7 +159,7 @@ export default function Servizi() {
               <div className="lg:sticky lg:top-36 lg:col-span-4">
                 <div
                   data-reveal="scale"
-                  className="group overflow-hidden rounded-[1.5rem] border border-accent-200/75 bg-paper-warm shadow-[var(--shadow-editorial)]"
+                  className="group overflow-hidden rounded-[2rem] border border-accent-200/75 bg-paper-warm shadow-[var(--shadow-editorial)]"
                 >
                   <div className="aspect-[16/10] overflow-hidden lg:aspect-[4/3]">
                     <FallbackImg
@@ -206,7 +206,7 @@ export default function Servizi() {
         <div className="editorial-container mt-20">
           <div
             data-reveal="up"
-            className="flex flex-col items-start justify-between gap-6 rounded-[1.5rem] border border-accent-200/75 bg-white/80 p-8 shadow-[var(--shadow-editorial)] md:flex-row md:items-center md:p-12"
+            className="flex flex-col items-start justify-between gap-6 rounded-[2rem] border border-accent-200/75 bg-white/80 p-8 shadow-[var(--shadow-editorial)] md:flex-row md:items-center md:p-12"
           >
             <div className="max-w-xl">
               <h2 className="font-display text-3xl text-deep md:text-4xl">

@@ -1,6 +1,6 @@
 export default function PageHero({ kicker = 'Les Folies · Lido di Jesolo', title, lead }) {
   return (
-    <section className="relative isolate overflow-hidden bg-veil pt-36 pb-20 text-deep md:pt-52 md:pb-28">
+    <section className="relative isolate overflow-hidden rounded-b-[2.75rem] bg-veil pt-36 pb-20 text-deep md:pt-52 md:pb-28">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 h-px origin-left bg-accent-300 animate-draw"

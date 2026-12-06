@@ -191,12 +191,12 @@ export default function ChiSiamo() {
                 key={m.sigla}
                 data-reveal="up"
                 data-delay={idx * 80}
-                className="spotlight-card flex flex-col gap-5 rounded-[1.5rem] border border-accent-200/75 bg-white/80 p-8 shadow-[var(--shadow-editorial)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent-300 hover:bg-white"
+                className="spotlight-card flex flex-col gap-5 rounded-[2rem] border border-accent-200/75 bg-white/80 p-8 shadow-[var(--shadow-editorial)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent-300 hover:bg-white"
               >
                 <div className="flex items-center gap-4">
                   <div
                     aria-hidden="true"
-                    className="grid size-16 flex-none place-items-center rounded-[1.5rem] bg-[linear-gradient(145deg,var(--color-accent-500),var(--color-deep))] font-display text-2xl italic text-white shadow-[0_12px_24px_-12px_rgba(143,68,89,0.6)]"
+                    className="grid size-16 flex-none place-items-center rounded-[2rem] bg-[linear-gradient(145deg,var(--color-accent-500),var(--color-deep))] font-display text-2xl italic text-white shadow-[0_12px_24px_-12px_rgba(143,68,89,0.6)]"
                   >
                     {m.sigla}
                   </div>

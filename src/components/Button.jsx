@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 
 /* Pulsante rettangolare: al hover un riempimento sale dal basso, la freccia scorre. */
 const base =
-  "group/btn relative isolate inline-flex min-h-13 cursor-pointer items-center justify-center gap-3 overflow-hidden " +
+  "group/btn relative isolate inline-flex rounded-full min-h-13 cursor-pointer items-center justify-center gap-3 overflow-hidden " +
   "border px-7 py-3.5 font-text text-[0.78rem] font-semibold uppercase tracking-[0.16em] " +
   "bg-no-repeat bg-bottom [background-size:100%_0%] hover:[background-size:100%_100%] " +
   "transition-[background-size,color,border-color,transform] duration-500 ease-[var(--ease-expo)] " +

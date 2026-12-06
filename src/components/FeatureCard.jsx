@@ -17,7 +17,7 @@ export default function FeatureCard({ num, icon, title, children, delay = 0 }) {
       </h3>
       <span
         aria-hidden="true"
-        className="hidden size-11 place-items-center border border-ink/20 text-deep transition-all duration-500 ease-[var(--ease-expo)] group-hover:border-accent-600 group-hover:bg-accent-600 group-hover:text-paper sm:row-span-2 sm:grid [&_svg]:size-5"
+        className="hidden size-11 place-items-center rounded-full border border-ink/20 text-deep transition-all duration-500 ease-[var(--ease-expo)] group-hover:border-accent-600 group-hover:bg-accent-600 group-hover:text-paper sm:row-span-2 sm:grid [&_svg]:size-5"
       >
         {icon}
       </span>

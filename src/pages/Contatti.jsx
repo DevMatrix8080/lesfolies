@@ -119,10 +119,10 @@ export default function Contatti() {
                 {...(v.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                 data-reveal="up"
                 data-delay={i * 70}
-                className="spotlight-card group flex flex-col rounded-[1.5rem] border border-accent-200/80 bg-white/90 p-7 shadow-[var(--shadow-editorial)] backdrop-blur-md transition-all duration-300 ease-[var(--ease-expo)] hover:-translate-y-1.5 hover:border-accent-400 hover:bg-white"
+                className="spotlight-card group flex flex-col rounded-[2rem] border border-accent-200/80 bg-white/90 p-7 shadow-[var(--shadow-editorial)] backdrop-blur-md transition-all duration-300 ease-[var(--ease-expo)] hover:-translate-y-1.5 hover:border-accent-400 hover:bg-white"
               >
                 <div className="mb-6 flex items-center justify-between">
-                  <div className="grid size-12 place-items-center rounded-[1.5rem] border border-accent-200/70 bg-accent-50 text-accent-600 transition-all duration-300 group-hover:border-transparent group-hover:bg-[linear-gradient(145deg,var(--color-accent-500),var(--color-accent-700))] group-hover:text-white [&_svg]:size-5">
+                  <div className="grid size-12 place-items-center rounded-[2rem] border border-accent-200/70 bg-accent-50 text-accent-600 transition-all duration-300 group-hover:border-transparent group-hover:bg-[linear-gradient(145deg,var(--color-accent-500),var(--color-accent-700))] group-hover:text-white [&_svg]:size-5">
                     {v.icon}
                   </div>
                   <span
@@ -153,7 +153,7 @@ export default function Contatti() {
               {/* Address card */}
               <div
                 data-reveal="up"
-                className="rounded-[1.5rem] border border-accent-200/75 bg-white/85 p-7 shadow-[var(--shadow-editorial)] backdrop-blur-sm md:p-8"
+                className="rounded-[2rem] border border-accent-200/75 bg-white/85 p-7 shadow-[var(--shadow-editorial)] backdrop-blur-sm md:p-8"
               >
                 <p className="text-[0.78rem] font-medium uppercase tracking-[0.14em] text-accent-600">
                   Salone
@@ -175,7 +175,7 @@ export default function Contatti() {
               <div
                 data-reveal="up"
                 data-delay="80"
-                className="rounded-[1.5rem] border border-accent-200/75 bg-white/85 p-7 shadow-[var(--shadow-editorial)] backdrop-blur-sm md:p-8"
+                className="rounded-[2rem] border border-accent-200/75 bg-white/85 p-7 shadow-[var(--shadow-editorial)] backdrop-blur-sm md:p-8"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h2 className="font-display text-3xl text-deep">Orari</h2>
@@ -231,7 +231,7 @@ export default function Contatti() {
             {/* Map */}
             <div
               data-reveal="scale"
-              className="min-h-[24rem] overflow-hidden rounded-[1.5rem] border border-accent-200/80 bg-paper-warm shadow-[var(--shadow-editorial)] lg:col-span-7 lg:min-h-[34rem]"
+              className="min-h-[24rem] overflow-hidden rounded-[2rem] border border-accent-200/80 bg-paper-warm shadow-[var(--shadow-editorial)] lg:col-span-7 lg:min-h-[34rem]"
             >
               <iframe
                 src={MAPS_EMBED}

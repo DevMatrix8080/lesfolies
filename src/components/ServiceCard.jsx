@@ -25,7 +25,7 @@ export default function ServiceCard({
         animateIn ? 'animate-hero-in' : ''
       }`}
     >
-      <div className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-paper-warm">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-paper-warm">
         <FallbackImg
           src={img}
           alt={alt}
@@ -35,13 +35,13 @@ export default function ServiceCard({
         />
         <div className="absolute top-0 left-0 flex w-full items-start justify-between gap-2 p-4">
           {category ? (
-            <span className="bg-paper px-3 py-1.5 text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-deep">
+            <span className="rounded-full bg-paper px-3.5 py-1.5 text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-deep">
               {category}
             </span>
           ) : (
             <span />
           )}
-          <span className="bg-deep px-3 py-1.5 text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-gold-light">
+          <span className="rounded-full bg-deep px-3.5 py-1.5 text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-gold-light">
             {durata}
           </span>
         </div>

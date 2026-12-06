@@ -9,7 +9,7 @@ export default function Footer() {
   return (
     <footer
       id="contatti"
-      className="relative isolate overflow-hidden bg-deep-dark pt-24 text-paper md:pt-32 [&_:focus-visible]:outline-gold-light"
+      className="relative isolate overflow-hidden rounded-t-[2.75rem] bg-deep-dark pt-24 text-paper md:pt-32 [&_:focus-visible]:outline-gold-light"
     >
       <div className="editorial-container relative z-10">
         <div className="mb-20 flex flex-col items-start justify-between gap-10 border-b border-paper/15 pb-16 lg:flex-row lg:items-end">
@@ -25,7 +25,7 @@ export default function Footer() {
             href={contatti.whatsappMsg}
             target="_blank"
             rel="noopener noreferrer"
-            className="group/cta inline-flex items-center gap-4 border border-gold-light px-8 py-5 text-[0.76rem] font-semibold uppercase tracking-[0.14em] text-gold-light transition-colors duration-500 ease-[var(--ease-expo)] hover:bg-gold-light hover:text-deep-dark"
+            className="group/cta inline-flex items-center gap-4 rounded-full border border-gold-light px-8 py-5 text-[0.76rem] font-semibold uppercase tracking-[0.14em] text-gold-light transition-colors duration-500 ease-[var(--ease-expo)] hover:bg-gold-light hover:text-deep-dark"
           >
             Prenota su WhatsApp
             <span aria-hidden="true" className="transition-transform duration-500 group-hover/cta:translate-x-1">→</span>

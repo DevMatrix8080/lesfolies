@@ -134,7 +134,7 @@ export default function Navbar() {
                 href={contatti.whatsappMsg}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`group/cta inline-flex h-11 items-center gap-2 border px-5 text-[0.78rem] font-semibold uppercase tracking-[0.14em] transition-all duration-500 ease-[var(--ease-expo)] active:scale-95 ${
+                className={`group/cta inline-flex h-11 items-center rounded-full gap-2 border px-5 text-[0.78rem] font-semibold uppercase tracking-[0.14em] transition-all duration-500 ease-[var(--ease-expo)] active:scale-95 ${
                   'border-deep bg-deep text-paper hover:border-accent-600 hover:bg-accent-600'
                 }`}
               >
@@ -201,7 +201,7 @@ export default function Navbar() {
               href={contatti.whatsappMsg}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-13 items-center justify-center bg-deep px-6 text-[0.74rem] font-semibold uppercase tracking-[0.14em] text-paper"
+              className="inline-flex h-13 items-center justify-center rounded-full bg-deep px-6 text-[0.74rem] font-semibold uppercase tracking-[0.14em] text-paper"
             >
               Scrivici su WhatsApp
             </a>
