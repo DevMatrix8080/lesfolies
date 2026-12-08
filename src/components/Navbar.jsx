@@ -13,8 +13,8 @@ function BrandMark({ darkInk }) {
         Les Folies
       </span>
       <span
-        className={`hidden text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-colors duration-500 sm:inline ${
-          darkInk ? 'text-accent-600' : 'text-gold-light'
+        className={`hidden text-sm transition-colors duration-300 sm:inline ${
+          darkInk ? 'text-accent-700' : 'text-gold-light'
         }`}
       >
         Jesolo
@@ -99,7 +99,7 @@ export default function Navbar() {
         className="pointer-events-none fixed inset-x-0 top-0 z-[80] print:hidden"
       >
         <div
-          className={`pointer-events-auto transition-[background-color,padding,border-color,backdrop-filter] duration-700 ease-[var(--ease-expo)] motion-reduce:transition-none ${
+          className={`pointer-events-auto transition-[background-color,padding,border-color] duration-300 ease-[var(--ease-expo)] motion-reduce:transition-none ${
             open
               ? 'border-b border-transparent bg-transparent px-5 py-4 sm:px-8'
               : scrolled
@@ -119,7 +119,7 @@ export default function Navbar() {
                   to={m.to}
                   end={m.to === '/'}
                   className={({ isActive }) =>
-                    `relative py-2 text-[0.74rem] font-semibold uppercase tracking-[0.14em] transition-colors duration-500 ${
+                    `relative py-2 text-sm font-medium transition-colors duration-500 ${
                       isActive ? 'text-accent-600' : 'text-ink/70 hover:text-deep'
                     } after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:bg-current after:transition-transform after:duration-500 after:ease-[var(--ease-expo)] after:content-[''] ${
                       isActive ? 'after:scale-x-100' : 'after:scale-x-0 hover:after:scale-x-100'
@@ -134,12 +134,11 @@ export default function Navbar() {
                 href={contatti.whatsappMsg}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`group/cta inline-flex h-11 items-center rounded-full gap-2 border px-5 text-[0.78rem] font-semibold uppercase tracking-[0.14em] transition-all duration-500 ease-[var(--ease-expo)] active:scale-95 ${
+                className={`group/cta inline-flex h-11 items-center rounded-full gap-2 border px-5 text-sm font-medium transition-[color,background-color,border-color,transform,opacity] duration-500 ease-[var(--ease-expo)] active:scale-95 ${
                   'border-deep bg-deep text-paper hover:border-accent-600 hover:bg-accent-600'
                 }`}
               >
                 Prenota
-                <span aria-hidden="true" className="transition-transform duration-500 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5">↗</span>
               </a>
             </nav>
 
@@ -165,13 +164,13 @@ export default function Navbar() {
         id="mobileMenu"
         aria-hidden={!open}
         onKeyDown={onMenuKeyDown}
-        className={`fixed inset-0 z-[75] print:hidden ${open ? 'visible' : 'invisible [transition:visibility_0s_linear_.8s]'}`}
+        className={`fixed inset-0 z-[75] print:hidden ${open ? 'visible' : 'invisible [transition:visibility_0s_linear_.4s]'}`}
       >
         <div
           role="dialog"
           aria-label="Menu di navigazione"
-          className={`absolute inset-0 flex h-dvh w-full flex-col overflow-y-auto bg-paper px-6 pt-28 pb-8 transition-[clip-path] duration-[800ms] ease-[var(--ease-silk)] ${
-            open ? '[clip-path:inset(0_0_0_0)]' : '[clip-path:inset(0_0_100%_0)]'
+          className={`absolute inset-0 flex h-dvh w-full flex-col overflow-y-auto bg-paper px-6 pt-28 pb-8 transition-opacity duration-300 ease-[var(--ease-expo)] ${
+            open ? 'opacity-100' : 'opacity-0'
           }`}
         >
           <nav aria-label="Navigazione mobile" className="flex flex-col">
@@ -184,13 +183,12 @@ export default function Navbar() {
                   ref={i === 0 ? firstLinkRef : undefined}
                   aria-current={current ? 'page' : undefined}
                   onClick={() => setOpen(false)}
-                  style={open ? { transitionDelay: `${350 + i * 70}ms` } : undefined}
-                  className={`group flex items-baseline justify-between border-b border-ink/15 py-5 font-display text-[clamp(2.6rem,11vw,4rem)] leading-none tracking-[-0.03em] transition-all duration-700 ease-[var(--ease-expo)] ${
-                    open ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
-                  } ${current ? 'italic text-accent-600' : 'text-deep'}`}
+                  style={open ? { transitionDelay: `${100 + i * 40}ms` } : undefined}
+                  className={`flex items-center border-b border-ink/10 py-4 font-display text-[clamp(2rem,9vw,2.75rem)] leading-none tracking-[-0.02em] transition-[color,transform,opacity] duration-300 ease-[var(--ease-expo)] ${
+                    open ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'
+                  } ${current ? 'text-accent-600' : 'text-deep'}`}
                 >
-                  <span>{m.label}</span>
-                  <span className="font-text text-xs font-semibold tracking-widest text-accent-500">0{i + 1}</span>
+                  {m.label}
                 </Link>
               );
             })}
@@ -201,12 +199,12 @@ export default function Navbar() {
               href={contatti.whatsappMsg}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-13 items-center justify-center rounded-full bg-deep px-6 text-[0.74rem] font-semibold uppercase tracking-[0.14em] text-paper"
+              className="inline-flex h-14 items-center justify-center rounded-full bg-deep px-6 text-sm font-medium text-paper"
             >
               Scrivici su WhatsApp
             </a>
             <div className="flex flex-col gap-0.5 pt-3 text-sm text-ink-muted">
-              <a ref={telRef} href={contatti.telHref} className="py-2.5 text-base font-semibold text-accent-700">
+              <a ref={telRef} href={contatti.telHref} className="py-3 text-base font-semibold text-accent-700">
                 {contatti.telefono}
               </a>
               <span>{contatti.indirizzoCorto}</span>

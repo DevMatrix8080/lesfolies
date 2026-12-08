@@ -7,9 +7,8 @@ export default function FeaturesSection({ titleId, kicker, title, children }) {
             {kicker && (
             <p
               data-reveal="up"
-              className="mb-5 inline-flex items-center gap-4 font-text text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-accent-600"
+              className="mb-5 inline-flex items-center gap-4 font-text text-sm font-medium text-accent-600"
             >
-              <span className="h-px w-8 bg-accent-500" aria-hidden="true" />
               {kicker}
             </p>
             )}
@@ -26,7 +25,7 @@ export default function FeaturesSection({ titleId, kicker, title, children }) {
             </p>
           </div>
 
-          <div className="border-t border-ink/15 lg:col-span-7">{children}</div>
+          <div className="border-t border-ink/10 lg:col-span-7">{children}</div>
         </div>
       </div>
     </section>

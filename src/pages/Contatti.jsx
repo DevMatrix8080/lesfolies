@@ -119,10 +119,10 @@ export default function Contatti() {
                 {...(v.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                 data-reveal="up"
                 data-delay={i * 70}
-                className="spotlight-card group flex flex-col rounded-[2rem] border border-accent-200/80 bg-white/90 p-7 shadow-[var(--shadow-editorial)] backdrop-blur-md transition-all duration-300 ease-[var(--ease-expo)] hover:-translate-y-1.5 hover:border-accent-400 hover:bg-white"
+                className="spotlight-card group flex flex-col rounded-[2rem] border border-accent-200/80 bg-white/90 p-7 shadow-[var(--shadow-editorial)] backdrop-blur-md transition-[color,background-color,border-color,transform,opacity] duration-300 ease-[var(--ease-expo)] hover:-translate-y-1.5 hover:border-accent-400 hover:bg-white"
               >
                 <div className="mb-6 flex items-center justify-between">
-                  <div className="grid size-12 place-items-center rounded-[2rem] border border-accent-200/70 bg-accent-50 text-accent-600 transition-all duration-300 group-hover:border-transparent group-hover:bg-[linear-gradient(145deg,var(--color-accent-500),var(--color-accent-700))] group-hover:text-white [&_svg]:size-5">
+                  <div className="grid size-12 place-items-center rounded-[2rem] border border-accent-200/70 bg-accent-50 text-accent-600 transition-[color,background-color,border-color,transform,opacity] duration-300 group-hover:border-transparent group-hover:bg-[linear-gradient(145deg,var(--color-accent-500),var(--color-accent-700))] group-hover:text-white [&_svg]:size-5">
                     {v.icon}
                   </div>
                   <span
@@ -132,7 +132,7 @@ export default function Contatti() {
                     ↗
                   </span>
                 </div>
-                <span className="text-[0.78rem] font-medium uppercase tracking-[0.14em] text-accent-600">
+                <span className="text-sm font-medium text-accent-600">
                   {v.label}
                 </span>
                 <strong className="mt-1.5 font-display text-[1.85rem] font-normal leading-tight text-deep break-words">
@@ -155,7 +155,7 @@ export default function Contatti() {
                 data-reveal="up"
                 className="rounded-[2rem] border border-accent-200/75 bg-white/85 p-7 shadow-[var(--shadow-editorial)] backdrop-blur-sm md:p-8"
               >
-                <p className="text-[0.78rem] font-medium uppercase tracking-[0.14em] text-accent-600">
+                <p className="text-sm font-medium text-accent-600">
                   Salone
                 </p>
                 <h2 className="mt-1 font-display text-3xl text-deep">Indirizzo</h2>
@@ -180,7 +180,7 @@ export default function Contatti() {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h2 className="font-display text-3xl text-deep">Orari</h2>
                   <span
-                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium ${
+                    className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium ${
                       status.aperto
                         ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                         : 'bg-accent-50 text-accent-700 border border-accent-200'
@@ -202,7 +202,7 @@ export default function Contatti() {
                     return (
                       <li
                         key={o.giorno}
-                        className={`flex items-center justify-between py-2.5 ${
+                        className={`flex items-center justify-between py-3 ${
                           isToday ? 'font-medium text-accent-700' : isClosed ? 'text-ink-muted/60' : 'text-ink'
                         }`}
                       >

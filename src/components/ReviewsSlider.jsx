@@ -63,7 +63,7 @@ export default function ReviewsSlider({ reviews }) {
         {reviews.map((r, i) => (
           <figure
             key={i}
-            className="group flex w-full shrink-0 flex-col justify-between rounded-[2rem] border border-ink/15 bg-paper p-8 transition-colors duration-500 hover:border-accent-500 hover:bg-white sm:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-1rem)] md:p-10"
+            className="group flex w-full shrink-0 flex-col justify-between rounded-[2rem] border border-ink/10 bg-paper p-8 transition-colors duration-500 hover:border-accent-500 hover:bg-white sm:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-1rem)] md:p-10"
           >
             <div>
               <div className="mb-5 flex items-center justify-between">
@@ -78,7 +78,7 @@ export default function ReviewsSlider({ reviews }) {
             </div>
             <figcaption className="mt-6 flex items-center justify-between border-t border-ink/10 pt-4 text-xs tracking-wide text-ink-muted">
               <span className="font-medium text-deep">{r.autore}</span>
-              <span className="text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-accent-700">
+              <span className="text-sm font-medium text-accent-700">
                 {r.fonte}
               </span>
             </figcaption>
@@ -93,7 +93,7 @@ export default function ReviewsSlider({ reviews }) {
           onClick={() => go(idx - 1)}
           disabled={idx === 0}
           aria-label="Recensione precedente"
-          className="inline-flex size-12 cursor-pointer items-center justify-center rounded-full border border-ink/25 text-deep transition-all duration-500 hover:border-deep hover:bg-deep hover:text-paper disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-ink/25 disabled:hover:bg-transparent disabled:hover:text-deep"
+          className="inline-flex size-12 cursor-pointer items-center justify-center rounded-full border border-ink/25 text-deep transition-[color,background-color,border-color,transform,opacity] duration-500 hover:border-deep hover:bg-deep hover:text-paper disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-ink/25 disabled:hover:bg-transparent disabled:hover:text-deep"
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" className="size-4">
             <path d="M19 12H5M11 6l-6 6 6 6" strokeLinecap="round" strokeLinejoin="round" />
@@ -108,7 +108,7 @@ export default function ReviewsSlider({ reviews }) {
               aria-label={`Gruppo recensioni ${i + 1}`}
               aria-current={i === idx}
               onClick={() => go(i)}
-              className={`relative h-[3px] cursor-pointer before:absolute before:inset-x-0 before:-inset-y-5 before:content-['']  transition-all duration-700 ease-[var(--ease-expo)] ${
+              className={`relative h-[3px] cursor-pointer before:absolute before:inset-x-0 before:-inset-y-5 before:content-['']  transition-[color,background-color,border-color,transform,opacity] duration-700 ease-[var(--ease-expo)] ${
                 i === idx ? 'w-10 bg-accent-600' : 'w-5 bg-ink/20 hover:bg-ink/40'
               }`}
             />
@@ -120,7 +120,7 @@ export default function ReviewsSlider({ reviews }) {
           onClick={() => go(idx + 1)}
           disabled={idx >= maxIdx}
           aria-label="Recensione successiva"
-          className="inline-flex size-12 cursor-pointer items-center justify-center rounded-full border border-ink/25 text-deep transition-all duration-500 hover:border-deep hover:bg-deep hover:text-paper disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-ink/25 disabled:hover:bg-transparent disabled:hover:text-deep"
+          className="inline-flex size-12 cursor-pointer items-center justify-center rounded-full border border-ink/25 text-deep transition-[color,background-color,border-color,transform,opacity] duration-500 hover:border-deep hover:bg-deep hover:text-paper disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-ink/25 disabled:hover:bg-transparent disabled:hover:text-deep"
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" className="size-4">
             <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />

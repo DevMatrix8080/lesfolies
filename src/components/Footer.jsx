@@ -2,8 +2,8 @@ import { Link } from 'react-router-dom';
 import { contatti, menu, orari } from '../data/site';
 
 const linkCls =
-  'u-link inline-block py-2.5 text-paper/70 transition-colors duration-500 hover:text-paper focus-visible:text-paper';
-const h4Cls = 'mb-6 font-text text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-gold-light';
+  'u-link inline-block py-3 text-paper/70 transition-colors duration-500 hover:text-paper focus-visible:text-paper';
+const h4Cls = 'mb-6 font-text text-sm font-medium text-gold-light';
 
 export default function Footer() {
   return (
@@ -17,7 +17,7 @@ export default function Footer() {
             data-reveal="up"
             className="max-w-3xl font-display text-[clamp(2.6rem,6vw,5.2rem)] leading-[0.98] tracking-[-0.03em] text-paper"
           >
-            Prenditi un'ora <em className="italic text-mist">per te.</em>
+            Prenditi un'ora <em className="italic text-mist">per te</em>
           </h2>
           <a
             data-reveal="up"
@@ -25,7 +25,7 @@ export default function Footer() {
             href={contatti.whatsappMsg}
             target="_blank"
             rel="noopener noreferrer"
-            className="group/cta inline-flex items-center gap-4 rounded-full border border-gold-light px-8 py-5 text-[0.76rem] font-semibold uppercase tracking-[0.14em] text-gold-light transition-colors duration-500 ease-[var(--ease-expo)] hover:bg-gold-light hover:text-deep-dark"
+            className="group/cta inline-flex items-center gap-4 rounded-full border border-gold-light px-8 py-5 text-sm font-medium text-gold-light transition-colors duration-500 ease-[var(--ease-expo)] hover:bg-gold-light hover:text-deep-dark"
           >
             Prenota su WhatsApp
             <span aria-hidden="true" className="transition-transform duration-500 group-hover/cta:translate-x-1">→</span>
@@ -41,11 +41,11 @@ export default function Footer() {
               Centro estetico a Lido di Jesolo. Trattamenti su misura con cosmesi PNEI e trucco semipermanente
               certificato Biotek.
             </p>
-            <div className="mt-7 flex items-center gap-6 text-[0.78rem] font-semibold uppercase tracking-[0.14em]">
-              <a href={contatti.instagram} target="_blank" rel="noopener noreferrer" className="u-link py-2.5 text-paper/80 hover:text-paper">
+            <div className="mt-7 flex items-center gap-6 text-sm font-medium">
+              <a href={contatti.instagram} target="_blank" rel="noopener noreferrer" className="u-link py-3 text-paper/80 hover:text-paper">
                 Instagram
               </a>
-              <a href={contatti.facebook} target="_blank" rel="noopener noreferrer" className="u-link py-2.5 text-paper/80 hover:text-paper">
+              <a href={contatti.facebook} target="_blank" rel="noopener noreferrer" className="u-link py-3 text-paper/80 hover:text-paper">
                 Facebook
               </a>
             </div>
@@ -53,7 +53,7 @@ export default function Footer() {
 
           <div data-reveal="up" data-delay="70">
             <h4 className={h4Cls}>Esplora</h4>
-            <ul className="flex flex-col gap-1.5 text-[0.95rem]">
+            <ul className="flex flex-col gap-2 text-[0.95rem]">
               {menu.map((m) => (
                 <li key={m.to}>
                   <Link to={m.to} className={linkCls}>
@@ -108,13 +108,6 @@ export default function Footer() {
         <div className="mt-20 flex flex-col gap-2 border-t border-paper/15 py-6 text-xs tracking-wide text-paper/65 sm:flex-row sm:items-center sm:justify-between">
           <span>© 2026 Les Folies di Sandra Bensi · P.IVA 04019240276</span>
           <span>Lido di Jesolo · Su appuntamento</span>
-        </div>
-
-        <div
-          aria-hidden="true"
-          className="select-none pb-6 text-center font-display text-[clamp(4.5rem,21vw,19rem)] italic leading-[0.85] tracking-[-0.045em] text-paper/[0.06]"
-        >
-          Les Folies
         </div>
       </div>
     </footer>

@@ -114,9 +114,8 @@ export default function ChiSiamo() {
             <div className="lg:col-span-7">
               <p
                 data-reveal="up"
-                className="mb-3 inline-flex items-center gap-3 font-text text-[0.78rem] font-medium uppercase tracking-[0.14em] text-accent-600"
+                className="mb-3 inline-flex items-center gap-3 font-text text-sm font-medium text-accent-600"
               >
-                <span className="h-px w-6 bg-accent-400/70" aria-hidden="true" />
                 Il metodo
               </p>
 
@@ -191,7 +190,7 @@ export default function ChiSiamo() {
                 key={m.sigla}
                 data-reveal="up"
                 data-delay={idx * 80}
-                className="spotlight-card flex flex-col gap-5 rounded-[2rem] border border-accent-200/75 bg-white/80 p-8 shadow-[var(--shadow-editorial)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent-300 hover:bg-white"
+                className="spotlight-card flex flex-col gap-5 rounded-[2rem] border border-accent-200/75 bg-white/80 p-8 shadow-[var(--shadow-editorial)] backdrop-blur-sm transition-[color,background-color,border-color,transform,opacity] duration-300 hover:-translate-y-1 hover:border-accent-300 hover:bg-white"
               >
                 <div className="flex items-center gap-4">
                   <div
@@ -202,7 +201,7 @@ export default function ChiSiamo() {
                   </div>
                   <div>
                     <h3 className="font-display text-[1.9rem] leading-none text-deep">{m.nome}</h3>
-                    <p className="mt-1.5 text-xs font-medium uppercase tracking-[0.14em] text-accent-600">
+                    <p className="mt-1.5 text-xs font-medium text-accent-600">
                       {m.ruolo}
                     </p>
                   </div>

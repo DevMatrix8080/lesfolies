@@ -6,8 +6,7 @@ export default function PageHero({ kicker = 'Les Folies · Lido di Jesolo', titl
         className="pointer-events-none absolute inset-x-0 bottom-0 h-px origin-left bg-accent-300 animate-draw"
       />
       <div className="editorial-container relative z-10">
-        <p className="animate-hero-in mb-8 inline-flex items-center gap-4 font-text text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-accent-600">
-          <span className="h-px w-10 bg-accent-500" aria-hidden="true" />
+        <p className="animate-hero-in mb-8 inline-flex items-center gap-4 font-text text-sm font-medium text-accent-600">
           {kicker}
         </p>
         <h1 className="max-w-5xl font-display text-[clamp(3.2rem,8.4vw,7.4rem)] leading-[0.95] tracking-[-0.035em] text-deep [&_em]:not-italic [&_em]:text-accent-600">

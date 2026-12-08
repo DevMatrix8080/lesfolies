@@ -4,7 +4,7 @@ export default function FeatureCard({ num, icon, title, children, delay = 0 }) {
     <article
       data-reveal="up"
       data-delay={delay}
-      className="group relative grid grid-cols-[3.2rem_1fr] gap-x-4 gap-y-2 border-b border-ink/15 py-8 transition-[padding] duration-700 ease-[var(--ease-expo)] hover:pl-3 sm:grid-cols-[4.5rem_1fr_auto] sm:gap-x-8 md:py-10"
+      className="group relative grid grid-cols-[3.2rem_1fr] gap-x-4 gap-y-2 border-b border-ink/10 py-8 sm:grid-cols-[4.5rem_1fr_auto] sm:gap-x-8 md:py-10"
     >
       <span
         aria-hidden="true"
@@ -17,7 +17,7 @@ export default function FeatureCard({ num, icon, title, children, delay = 0 }) {
       </h3>
       <span
         aria-hidden="true"
-        className="hidden size-11 place-items-center rounded-full border border-ink/20 text-deep transition-all duration-500 ease-[var(--ease-expo)] group-hover:border-accent-600 group-hover:bg-accent-600 group-hover:text-paper sm:row-span-2 sm:grid [&_svg]:size-5"
+        className="hidden size-11 place-items-center rounded-full border border-ink/20 text-deep transition-[color,background-color,border-color,transform,opacity] duration-500 ease-[var(--ease-expo)] group-hover:border-accent-600 group-hover:bg-accent-600 group-hover:text-paper sm:row-span-2 sm:grid [&_svg]:size-5"
       >
         {icon}
       </span>

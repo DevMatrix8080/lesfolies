@@ -11,11 +11,10 @@ export default function SectionHead({ occhiello, title, sottotitolo, align = 'ce
       {occhiello && (
         <p
           data-reveal="up"
-          className={`mb-5 inline-flex items-center gap-4 font-text text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-accent-600 ${
+          className={`mb-5 inline-flex items-center gap-4 font-text text-sm font-medium text-accent-600 ${
             centered ? 'justify-center' : ''
           }`}
         >
-          <span className="h-px w-8 bg-accent-500" aria-hidden="true" />
           <span>{occhiello}</span>
         </p>
       )}

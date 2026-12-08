@@ -223,8 +223,7 @@ export default function Home() {
           </div>
 
           <div className="flex flex-col justify-center gap-8 px-7 py-14 sm:px-12 lg:col-span-6 lg:px-16">
-            <p className="animate-hero-in inline-flex items-center gap-4 text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-accent-600">
-              <span className="h-px w-10 bg-accent-500" aria-hidden="true" />
+            <p className="animate-hero-in inline-flex items-center gap-4 text-sm font-medium text-accent-600">
               Centro estetico · Lido di Jesolo
             </p>
 
@@ -244,7 +243,7 @@ export default function Home() {
               <Button variant="outline" to="/servizi">Scopri i trattamenti</Button>
             </div>
 
-            <div style={{ animationDelay: '1000ms' }} className="animate-hero-in flex items-center gap-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-deep">
+            <div style={{ animationDelay: '1000ms' }} className="animate-hero-in flex items-center gap-3 text-sm font-medium text-deep">
               <Stars />
               <span>4,7 · 73 recensioni su Google</span>
             </div>
@@ -256,12 +255,12 @@ export default function Home() {
       <section className="editorial-container py-16 md:py-24">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="mb-4 text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-accent-600">Trova il tuo percorso</p>
+            <p className="mb-4 text-sm font-medium text-accent-600">Trova il tuo percorso</p>
             <h2 className="font-display text-[clamp(2.4rem,4.6vw,3.8rem)] leading-[1] tracking-[-0.03em] text-deep">
-              Il trattamento giusto, <em className="not-italic text-accent-600">per te</em>
+              Viso, corpo, <em className="not-italic text-accent-600">mani e sguardo</em>
             </h2>
           </div>
-          <a href="#servizi" className="u-link inline-flex min-h-11 items-center text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-deep">Tutti i servizi →</a>
+          <a href="#servizi" className="u-link inline-flex min-h-11 items-center text-sm font-medium text-deep">Tutti i servizi →</a>
         </div>
         <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
           {categorieHome.map((c) => (
@@ -271,8 +270,8 @@ export default function Home() {
               onClick={(e) => { e.preventDefault(); scegliCategoria(c.id); }}
               className="group relative isolate block aspect-[4/5] overflow-hidden rounded-[2rem] bg-accent-100 md:aspect-[3/4]"
             >
-              <FallbackImg src={c.img} alt={c.alt} fallback={c.fallback} loading="lazy" className="absolute inset-0 size-full object-cover transition-transform duration-[1400ms] ease-[var(--ease-expo)] group-hover:scale-[1.04]" />
-              <span className="absolute inset-x-4 bottom-4 flex items-center justify-between rounded-full bg-paper px-6 py-4 font-text text-[0.74rem] font-semibold uppercase tracking-[0.14em] text-deep">
+              <FallbackImg src={c.img} alt={c.alt} fallback={c.fallback} loading="lazy" className="absolute inset-0 size-full object-cover" />
+              <span className="absolute inset-x-4 bottom-4 flex items-center justify-between rounded-full bg-paper px-6 py-4 font-text text-sm font-medium text-deep">
                 {c.label}
                 <span aria-hidden="true" className="transition-transform duration-500 group-hover:translate-x-1">→</span>
               </span>
@@ -285,10 +284,9 @@ export default function Home() {
       <section className="editorial-container pb-16 md:pb-24">
         <div className="grid overflow-hidden rounded-[2.75rem] bg-accent-50 lg:grid-cols-2">
           <div className="flex flex-col justify-center gap-6 px-7 py-14 sm:px-12 lg:px-16">
-            <p className="text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-accent-600">La nostra filosofia</p>
+            <p className="text-sm font-medium text-accent-600">La nostra filosofia</p>
             <h2 className="font-display text-[clamp(2.6rem,4.8vw,4.2rem)] leading-[1] tracking-[-0.03em] text-deep">
-              Cura semplice. <em className="not-italic text-accent-600">Risultati</em> che si vedono.
-            </h2>
+              Cura semplice, <em className="not-italic text-accent-600">Risultati</em> che si vedono</h2>
             <p className="max-w-md text-[1.02rem] leading-relaxed text-ink-muted">
               Nessun protocollo standard: ogni trattamento parte da una consulenza e da ciò che la tua pelle ti chiede davvero.
             </p>
@@ -308,7 +306,7 @@ export default function Home() {
         kicker=""
         title={
           <>
-            La bellezza, <em>fatta con cura.</em>
+            La bellezza, <em>fatta con cura</em>
           </>
         }
       >
@@ -337,7 +335,7 @@ export default function Home() {
               <button
                 type="button"
                 onClick={() => setFiltro('tutti')}
-                className="u-link min-h-11 cursor-pointer text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-deep"
+                className="u-link min-h-11 cursor-pointer text-sm font-medium text-deep"
               >
                 ← Mostra tutti i percorsi
               </button>
@@ -385,8 +383,7 @@ export default function Home() {
             </div>
 
             <div className="lg:col-span-7">
-              <p data-reveal="up" className="mb-5 inline-flex items-center gap-4 text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-accent-600">
-                <span className="h-px w-8 bg-accent-500" aria-hidden="true" />
+              <p data-reveal="up" className="mb-5 inline-flex items-center gap-4 text-sm font-medium text-accent-600">
                 Chi siamo
               </p>
 
@@ -433,8 +430,7 @@ export default function Home() {
         <div className="editorial-container">
           <div className="grid grid-cols-1 items-start gap-16 lg:grid-cols-12 lg:gap-20">
             <div className="lg:col-span-7">
-              <p data-reveal="up" className="mb-5 inline-flex items-center gap-4 text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-gold-light">
-                <span className="h-px w-8 bg-gold-light/60" aria-hidden="true" />
+              <p data-reveal="up" className="mb-5 inline-flex items-center gap-4 text-sm font-medium text-gold-light">
                 I prodotti che scegliamo
               </p>
 
@@ -480,7 +476,7 @@ export default function Home() {
                             {item.title}
                           </b>
                         </span>
-                        <span className="hidden text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-gold-light sm:block">
+                        <span className="hidden text-sm font-medium text-gold-light sm:block">
                           {item.subtitle}
                         </span>
                         <span
@@ -512,7 +508,7 @@ export default function Home() {
                 <FallbackImg
                   src="images/pnei-cosmesi.jpg"
                   alt="Flaconi di neurocosmesi PNEI su pietra naturale"
-                  className="size-full scale-[1.12] object-cover transition-transform duration-[1600ms] ease-[var(--ease-expo)] group-hover:scale-[1.16]"
+                  className="size-full scale-[1.12] object-cover"
                 />
               </div>
             </div>
@@ -532,7 +528,7 @@ export default function Home() {
             }
           />
           <ReviewsSlider reviews={google ? google.reviews.map((r) => ({ ...r, testo: `“${r.testo}”` })) : recensioni} />
-          <div data-reveal="up" className="mt-12 flex items-center justify-center gap-3 text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-deep">
+          <div data-reveal="up" className="mt-12 flex items-center justify-center gap-3 text-sm font-medium text-deep">
             <Stars />
             <span>{google?.rating ? `${google.rating.toLocaleString('it-IT', { minimumFractionDigits: 1 })} su Google${google.count ? ` · ${google.count} recensioni` : ''}` : '4,7 su Google · 73 recensioni'}</span>
           </div>

@@ -45,7 +45,7 @@ function CatNav() {
         <nav
           ref={navRef}
           aria-label="Categorie di trattamenti"
-          className="flex items-center gap-1.5 overflow-x-auto rounded-full border border-accent-200/75 bg-paper/85 p-1.5 shadow-[0_14px_34px_-18px_rgba(75,40,54,0.3)] backdrop-blur-xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:justify-center"
+          className="mx-auto flex w-fit max-w-full items-center gap-1 overflow-x-auto rounded-full border border-ink/10 bg-paper/95 p-1 shadow-[0_8px_24px_-16px_rgba(75,40,54,0.25)] backdrop-blur-md [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {categorieNav.map((c) => {
             const id = c.href.slice(1);
@@ -56,10 +56,10 @@ function CatNav() {
                 href={c.href}
                 ref={(el) => (linkRefs.current[id] = el)}
                 aria-current={active ? 'true' : undefined}
-                className={`shrink-0 rounded-full px-4 py-3 text-xs font-medium tracking-[0.04em] transition-all duration-300 ease-[var(--ease-expo)] md:text-[0.84rem] ${
+                className={`shrink-0 rounded-full px-5 py-2.5 text-sm font-medium transition-[color,background-color] duration-300 ease-[var(--ease-expo)] ${
                   active
-                    ? 'bg-[linear-gradient(150deg,var(--color-accent-600),var(--color-accent-700))] text-white shadow-[0_8px_18px_-8px_rgba(143,68,89,0.6)]'
-                    : 'text-ink-muted hover:bg-white/80 hover:text-deep'
+                    ? 'bg-deep text-paper'
+                    : 'text-ink-muted hover:bg-accent-100 hover:text-deep'
                 }`}
               >
                 {c.label}
@@ -81,7 +81,7 @@ function Voce({ v, delay = 0 }) {
     <article
       data-reveal="up"
       data-delay={delay}
-      className="spotlight-card group flex flex-col justify-between gap-4 rounded-[2rem] border border-accent-200/70 bg-white/80 p-6 transition-all duration-300 ease-[var(--ease-expo)] hover:-translate-y-0.5 hover:border-accent-300 hover:bg-white hover:shadow-[var(--shadow-editorial)] sm:flex-row sm:items-center sm:gap-8"
+      className="spotlight-card group flex flex-col justify-between gap-4 rounded-[2rem] border border-accent-200/70 bg-white/80 p-6 transition-[color,background-color,border-color,transform,opacity] duration-300 ease-[var(--ease-expo)] hover:-translate-y-0.5 hover:border-accent-300 hover:bg-white hover:shadow-[var(--shadow-editorial)] sm:flex-row sm:items-center sm:gap-8"
     >
       <div className="min-w-0 flex-1">
         <h3 className="font-display text-[1.6rem] leading-snug text-deep transition-colors duration-300 group-hover:text-accent-700">
@@ -89,7 +89,7 @@ function Voce({ v, delay = 0 }) {
         </h3>
         <p className="mt-1.5 text-[0.94rem] leading-relaxed text-ink-muted">{v.desc}</p>
         <div className="mt-3.5 flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-accent-200/80 bg-accent-50/75 px-3 py-0.5 text-xs font-medium text-accent-700">
+          <span className="inline-flex items-center gap-2 rounded-full border border-accent-200/80 bg-accent-50/75 px-3 py-0.5 text-xs font-medium text-accent-700">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="size-3">
               <circle cx="12" cy="12" r="9" />
               <path d="M12 7v5l3 2" strokeLinecap="round" />
@@ -107,7 +107,7 @@ function Voce({ v, delay = 0 }) {
       <div className="flex shrink-0 items-center justify-between gap-4 border-t border-accent-100 pt-3 sm:flex-col sm:items-end sm:border-t-0 sm:pt-0">
         <div className="flex items-baseline gap-1">
           {v.prezzoDa && (
-            <span className="text-xs font-medium uppercase tracking-wider text-ink-muted">da</span>
+            <span className="text-xs font-medium text-ink-muted">da</span>
           )}
           <span className="font-display text-[2rem] leading-none text-deep tabular-nums">{v.prezzo}</span>
         </div>
@@ -116,7 +116,7 @@ function Voce({ v, delay = 0 }) {
           href={waHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-11 items-center gap-1 rounded-full border border-accent-200 bg-accent-50/70 px-4 text-sm font-medium text-accent-700 transition-all duration-300 hover:border-accent-600 hover:bg-accent-600 hover:text-white"
+          className="inline-flex min-h-11 items-center gap-1 rounded-full border border-accent-200 bg-accent-50/70 px-4 text-sm font-medium text-accent-700 transition-[color,background-color,border-color,transform,opacity] duration-300 hover:border-accent-600 hover:bg-accent-600 hover:text-white"
         >
           <span>Prenota</span>
           <span aria-hidden="true">↗</span>
@@ -167,14 +167,14 @@ export default function Servizi() {
                       alt={c.foto.alt}
                       fallback={c.foto.fallback}
                       loading="eager"
-                      className="size-full object-cover transition-transform duration-700 ease-[var(--ease-expo)] group-hover:scale-105"
+                      className="size-full object-cover"
                     />
                   </div>
                 </div>
 
                 <div className="mt-5">
                   <div className="flex items-center justify-between gap-3">
-                    <span className="text-[0.75rem] font-medium uppercase tracking-[0.14em] text-accent-600">
+                    <span className="text-sm font-medium text-accent-600">
                       Categoria
                     </span>
                     <span className="text-xs text-ink-muted">{c.voci.length} trattamenti</span>
